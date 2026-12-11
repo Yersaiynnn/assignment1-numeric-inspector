@@ -1,0 +1,27 @@
+# Compiled object files
+*.o
+*.obj
+
+# Executable files
+*.exe
+a.out
+/src/numeric_inspector
+/numeric_inspector
+
+# Build directories
+build/
+
+# Vim temporary files
+*.swp
+*.swo
+*.swn
+
+# Backup files
+*~
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# macOS system files
+.DS_Store
