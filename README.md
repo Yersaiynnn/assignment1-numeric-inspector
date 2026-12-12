@@ -242,11 +242,11 @@ The following GDB commands were used during verification:
 
 **Little-endian byte ordering:**
 
-![Little-endian verification](docs/screenshots/07-little-endian-verification.png)
+![Little-endian verification](docs/screenshots/06-little-endian-verification.png)
 
 **Signed number representation:**
 
-![Signed number verification](docs/screenshots/08-signed-number-verification.png)
+![Signed number verification](docs/screenshots/07-signed-number-verification.png)
 
 ## E. Instructions to Assemble and Run
 
