@@ -117,27 +117,43 @@ The expected order of its bytes in memory, from the lowest to the highest addres
 
 The byte order in memory does not change the numerical value itself.## C. Data Representation
 
-The initial program uses a 64-bit integer declared with the `dq` directive.
+### Data Transfer and Register Operations
 
-The `first_number` variable contains the decimal value 125, which can also be represented in hexadecimal and binary.
+The program uses MOV and MOVZX to transfer data between memory and CPU registers.
 
-| Number system | Value |
-|---|---|
-| Decimal | 125 |
-| Hexadecimal | 0x7D |
-| Binary | 01111101 |
+MOV copies data from a source operand to a destination operand. MOVZX loads a smaller unsigned value into a larger register and fills the upper bits with zeros.
 
-The `dq` directive defines a quadword, which occupies 8 bytes or 64 bits.
+The byte and word values are loaded using MOVZX. The doubleword value is loaded into EDX, which automatically clears the upper 32 bits of RDX. Quadword values are loaded directly into 64-bit registers using MOV.
 
-The `resq` directive reserves memory for a quadword. In my program, it is used to reserve memory for the `stored_number` variable.
+### Memory Storage
 
-The remaining data representation questions will be covered during the next stages of the assignment.
+Six separate memory locations are declared in the `.bss` section using the `resq` directive. Each location reserves eight bytes.
 
-## D. Implementation and Results
+Registers are used as intermediate storage because the standard MOV instruction does not support direct memory-to-memory transfers.
 
-### Data Transfer
+### Expected Results
 
-The MOV instruction is used to copy data between registers and memory locations.
+| Variable      | Register | Expected stored value |
+| ------------- | -------- | --------------------- |
+| byte_value    | RAX      | 0x2A                  |
+| word_value    | RCX      | 0x1234                |
+| dword_value   | RDX      | 0x12345678            |
+| qword_value   | R8       | 0x1122334455667788    |
+| first_number  | R9       | 125                   |
+| second_number | R10      | 8                     |
+
+The SASM debugger is used to inspect the registers and verify the values stored in memory.
+
+### Screenshots
+
+**Register loading:**
+
+![Environment Setup](docs/screenshots/03-register-loading.png)
+
+
+**Memory storage:**
+
+![Environment Setup](docs/screenshots/04-memory-storage.png)
 
 The first MOV instruction loads the value of `first_number` into the RAX register.
 
@@ -146,16 +162,6 @@ The second MOV instruction copies the value from RAX into `stored_number`.
 The XOR instruction sets the return value to zero, and RET returns control to the calling function.
 
 The PUSH and POP instructions are used to preserve and restore the RBP register.
-
-### Expected and Actual Results
-
-| Operation | Expected result | Actual result |
-|---|---:|---|
-| Load first_number into RAX | 125 | 125 |
-| Store RAX in stored_number | 125 | 125 |
-| Program execution | Successful | Successful |
-
-The initial program was successfully assembled and executed in SASM without errors.
 
 ### Screenshots
 

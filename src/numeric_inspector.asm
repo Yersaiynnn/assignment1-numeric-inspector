@@ -12,7 +12,12 @@ section .data
     MULTIPLIER equ 3
 
 section .bss
-    stored_number resq 1
+    stored_byte   resq 1
+    stored_word   resq 1
+    stored_dword  resq 1
+    stored_qword  resq 1
+    stored_first  resq 1
+    stored_second resq 1
 
 section .text
 global main
@@ -20,8 +25,21 @@ global main
 main:
     push rbp
     mov rbp, rsp
-    mov rax, [rel first_number]
-    mov [rel stored_number], rax
+    
+    movzx rax, byte [rel byte_value]
+    movzx rcx, word [rel word_value]
+    mov edx, [rel dword_value]
+    mov r8, [rel qword_value]
+    mov r9, [rel first_number]
+    mov r10, [rel second_number]
+
+    mov [rel stored_byte], rax
+    mov [rel stored_word], rcx
+    mov [rel stored_dword], rdx
+    mov [rel stored_qword], r8
+    mov [rel stored_first], r9
+    mov [rel stored_second], r10
+
 
     xor eax, eax
     pop rbp
