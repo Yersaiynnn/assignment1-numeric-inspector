@@ -48,6 +48,75 @@ In my program, the RAX register is used to transfer a value from one memory loca
 
 ## C. Data Representation
 
+### Data Declaration and Sizes
+
+In this program, I declared seven variables using four different NASM data directives.
+
+| Variable | Directive | Initial value | Bytes | Bits |
+|---|---|---|---:|---:|
+| byte_value | db | 0x2A | 1 | 8 |
+| word_value | dw | 0x1234 | 2 | 16 |
+| dword_value | dd | 0x12345678 | 4 | 32 |
+| qword_value | dq | 0x1122334455667788 | 8 | 64 |
+| first_number | dq | 125 | 8 | 64 |
+| second_number | dq | 8 | 8 | 64 |
+| signed_number | dq | -37 | 8 | 64 |
+
+The difference between these directives is the amount of memory allocated for each value.
+
+- `db` (Define Byte) defines 1 byte.
+- `dw` (Define Word) defines 2 bytes.
+- `dd` (Define Doubleword) defines 4 bytes.
+- `dq` (Define Quadword) defines 8 bytes.
+
+The declared variables occupy a total of 39 bytes.
+
+### Variables and Constants
+
+A variable occupies a memory location and its value can be changed during program execution if the memory is writable.
+
+A constant defined using the `equ` directive does not require a separate memory location.
+
+In this program, `MULTIPLIER equ 3` defines a constant with the value 3.
+
+### Number Systems
+
+Binary, decimal, and hexadecimal are different ways of representing numerical values.
+
+- Binary uses base 2.
+- Decimal uses base 10.
+- Hexadecimal uses base 16.
+
+For example, the value stored in `byte_value` can be represented as:
+
+| Number system | Value |
+|---|---|
+| Decimal | 42 |
+| Binary | 00101010 |
+| Hexadecimal | 0x2A |
+
+### Signed and Unsigned Integers
+
+Unsigned integers represent non-negative numbers, while signed integers can represent negative and positive numbers.
+
+Negative integers are represented using two's complement. The variable `signed_number` contains -37, which has the following 64-bit hexadecimal representation:
+
+`0xFFFFFFFFFFFFFFDB`
+
+### Little-Endian Byte Ordering
+
+The x86-64 architecture uses little-endian byte ordering. This means that the least significant byte is stored at the lowest memory address.
+
+The original value of `qword_value` is:
+
+`0x1122334455667788`
+
+The expected order of its bytes in memory, from the lowest to the highest address, is:
+
+`88 77 66 55 44 33 22 11`
+
+The byte order in memory does not change the numerical value itself.## C. Data Representation
+
 The initial program uses a 64-bit integer declared with the `dq` directive.
 
 The `first_number` variable contains the decimal value 125, which can also be represented in hexadecimal and binary.
