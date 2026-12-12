@@ -177,7 +177,7 @@ The program also performs signed addition using the negative value stored in `si
 
 | Operation          | Calculation | Expected result | Actual result |
 | ------------------ | ----------- | --------------: | ------------- |
-| Addition           | 125 + 8     |             133 |   113         |
+| Addition           | 125 + 8     |             133 |   133         |
 | Subtraction        | 125 - 8     |             117 |   117         |
 | Multiplication     | 125 × 8     |            1000 |   1000        |
 | Division quotient  | 125 / 8     |              15 |   15          |
