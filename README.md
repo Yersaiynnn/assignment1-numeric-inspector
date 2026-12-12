@@ -115,6 +115,38 @@ The expected order of its bytes in memory, from the lowest to the highest addres
 
 `88 77 66 55 44 33 22 11`
 
+### Data Representation Analysis
+
+#### Q1 
+    Binary, decimal, and hexadecimal number systems have different bases. Binary uses base 2 and contains only two digits: 0 and 1. Decimal uses base 10 with digits from 0 to 9. Hexadecimal uses base 16 with digits from 0 to 9 and letters from A to F. All three systems can represent the same numerical value.
+
+#### Q2 
+    The decimal number 42 is represented as 00101010 in 8-bit binary and 0x2A in hexadecimal.
+
+#### Q3
+    In x86-64 architecture, a byte contains 8 bits, a word contains 16 bits, a doubleword contains 32 bits, and a quadword contains 64 bits 
+
+#### Q4
+    Unsigned integers represent zero and positive numbers, while signed integers can represent negative numbers, zero, and positive numbers. In signed integer representation using two's complement, the most significant bit indicates whether the number is negative.
+
+#### Q5
+    A negative integer is represented using two's complement. To obtain the negative representation of a positive number, all bits are inverted and then 1 is added to the result. This method allows the processor to use the same addition instruction for signed and unsigned integers.
+
+#### Q6
+    The x86-64 architecture uses little-endian byte ordering because it follows the design of earlier x86 processors and maintains backward compatibility. In little-endian representation, the least significant byte is stored at the lowest memory address. This also allows the lower bytes of a larger integer to be accessed from its starting address.
+
+#### Q7
+    A CPU register is a small and fast storage location inside the processor. Registers are used to hold data, addresses, and intermediate results during instruction execution. A memory location is an addressable storage area in memory where program data can be stored. Registers are generally faster than memory, but their number and capacity are limited.
+
+#### Q8
+    When MOVZX loads a smaller value into a 64-bit register, it copies the original bits into the lower part of the register and fills the remaining upper bits with zeros. This process is called zero extension. The original unsigned numerical value is preserved.
+
+#### Q9
+    MOV copies data from a source operand to a destination operand. MOVZX copies a smaller value into a larger register and fills the remaining upper bits with zeros. MOV generally uses operands of matching sizes, while MOVZX is specifically designed for zero extension.
+
+#### Q10
+    The instruction pointer, called RIP in x86-64, tracks the address of the next instruction to be executed. It is updated as the processor executes instructions. General-purpose registers store data, memory addresses, operands, and intermediate results. They are used by the processor to perform arithmetic, logical, and data transfer operations.
+
 ## D. Implementation and Results
 
 ### Data Transfer and Register Operations

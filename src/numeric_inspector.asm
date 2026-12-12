@@ -12,6 +12,7 @@ section .data
     MULTIPLIER equ 3
 
 section .bss
+; Part B - Stored values
     stored_byte   resq 1
     stored_word   resq 1
     stored_dword  resq 1
@@ -19,6 +20,16 @@ section .bss
     stored_first  resq 1
     stored_second resq 1
 
+; Part C - Arithmetic results
+
+    addition_result      resq 1
+    subtraction_result   resq 1
+    multiplication_result resq 1
+
+    division_quotient    resq 1
+    division_remainder   resq 1
+
+    signed_result        resq 1
 section .text
 global main
 
@@ -39,7 +50,39 @@ main:
     mov [rel stored_qword], r8
     mov [rel stored_first], r9
     mov [rel stored_second], r10
+    
+    ; Addition
+    mov rax, [rel first_number]
+    mov rcx, [rel second_number]
+    add rax, rcx
+    mov [rel addition_result], rax
 
+    ; Subtraction
+    mov rax, [rel first_number]
+    mov rcx, [rel second_number]
+    sub rax, rcx
+    mov [rel subtraction_result], rax
+
+    ; Multiplication
+    mov rax, [rel first_number]
+    mov rcx, [rel second_number]
+    imul rax, rcx
+    mov [rel multiplication_result], rax
+
+    ; Unsigned division
+    mov rax, [rel first_number]
+    mov rcx, [rel second_number]
+    xor rdx, rdx
+    div rcx
+
+    mov [rel division_quotient], rax
+    mov [rel division_remainder], rdx
+
+    ; Signed addition
+    mov rax, [rel signed_number]
+    mov rcx, [rel second_number]
+    add rax, rcx
+    mov [rel signed_result], rax
 
     xor eax, eax
     pop rbp
