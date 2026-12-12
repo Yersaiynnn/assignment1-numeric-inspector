@@ -115,7 +115,7 @@ The expected order of its bytes in memory, from the lowest to the highest addres
 
 `88 77 66 55 44 33 22 11`
 
-The byte order in memory does not change the numerical value itself.## C. Data Representation
+## D. Implementation and Results
 
 ### Data Transfer and Register Operations
 
@@ -163,21 +163,34 @@ The XOR instruction sets the return value to zero, and RET returns control to th
 
 The PUSH and POP instructions are used to preserve and restore the RBP register.
 
-### Screenshots
+### Basic Arithmetic Operations
 
-![Environment Setup](docs/screenshots/01-environment-setup.png)
+The program performs basic arithmetic operations using CPU registers. The original values are loaded from memory before each calculation to prevent previous operations from affecting the next result.
 
-## E. Instructions to Assemble and Run
+The ADD instruction adds two values, while SUB subtracts the source operand from the destination operand. The IMUL instruction performs signed integer multiplication.
 
-1. Open Ubuntu through WSL2.
-2. Launch SASM.
-3. Select NASM as the assembler.
-4. Configure the x64 execution mode.
-5. Open the `src/numeric_inspector.asm` file.
-6. Press F9 to assemble and execute the program.
-7. Press F5 to start debugging.
-8. Use Step Into to execute instructions individually.
-9. Inspect the register and memory values.
+For unsigned division, the DIV instruction uses RDX and RAX together as the dividend. RDX is cleared before the division. After execution, RAX contains the quotient and RDX contains the remainder.
+
+The program also performs signed addition using the negative value stored in `signed_number`. The ADD instruction works with negative integers because x86-64 uses two's complement representation.
+
+### Arithmetic Results
+
+| Operation          | Calculation | Expected result | Actual result |
+| ------------------ | ----------- | --------------: | ------------- |
+| Addition           | 125 + 8     |             133 |   113         |
+| Subtraction        | 125 - 8     |             117 |   117         |
+| Multiplication     | 125 × 8     |            1000 |   1000        |
+| Division quotient  | 125 / 8     |              15 |   15          |
+| Division remainder | 125 mod 8   |               5 |   5           |
+| Signed addition    | -37 + 8     |             -29 |   -29         |
+
+All arithmetic results are stored in separate memory locations declared in the `.bss` section.
+
+### Arithmetic Verification
+
+
+
+
 
 ## F. Reflection
 
