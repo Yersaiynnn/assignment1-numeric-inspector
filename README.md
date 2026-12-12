@@ -186,10 +186,37 @@ The program also performs signed addition using the negative value stored in `si
 
 All arithmetic results are stored in separate memory locations declared in the `.bss` section.
 
-### Arithmetic Verification
+### Program Verification
 
+The program was verified using the SASM debugger and GDB memory inspection commands.
 
+I inspected the general-purpose registers to confirm that the original values were loaded correctly from memory. I also checked the memory locations declared in the `.bss` section to verify that the register values and arithmetic results were stored correctly.
 
+The arithmetic results were compared with the expected values. Special attention was given to unsigned division because the DIV instruction stores the quotient in RAX and the remainder in RDX.
+
+The little-endian representation was inspected by displaying the eight individual bytes of `qword_value` in memory.
+
+The signed arithmetic result was examined using both decimal and hexadecimal representations to demonstrate how negative integers are stored using two's complement.
+
+### Memory Verification
+
+The following GDB commands were used during verification:
+
+- `x/6xg &stored_byte` — inspect the stored register values.
+- `x/6dg &addition_result` — inspect the arithmetic results.
+- `x/8xb &qword_value` — inspect little-endian byte ordering.
+- `x/1dg &signed_result` — inspect the signed decimal result.
+- `x/1xg &signed_result` — inspect the hexadecimal representation of the signed result.
+
+### Verification Screenshots
+
+**Little-endian byte ordering:**
+
+![Little-endian verification](docs/screenshots/07-little-endian-verification.png)
+
+**Signed number representation:**
+
+![Signed number verification](docs/screenshots/08-signed-number-verification.png)
 
 
 ## F. Reflection
