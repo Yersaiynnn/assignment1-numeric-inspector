@@ -37,12 +37,16 @@ main:
     push rbp
     mov rbp, rsp
     
+    ; Part B - Task 1: Load values into registers
+    
     movzx rax, byte [rel byte_value]
     movzx rcx, word [rel word_value]
     mov edx, [rel dword_value]
     mov r8, [rel qword_value]
     mov r9, [rel first_number]
     mov r10, [rel second_number]
+
+    ; Part B - Task 2: Store values in memory
 
     mov [rel stored_byte], rax
     mov [rel stored_word], rcx
