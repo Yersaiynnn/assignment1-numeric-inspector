@@ -9,7 +9,7 @@ The main purpose of this assignment is to understand the basics of x86-64 assemb
 
 The Numeric Data Inspector is designed to demonstrate how data is stored in memory, transferred between registers and memory, and processed using assembly instructions.
 
-The completed program demonstrates data declaration, data transfer between registers and memory, basic arithmetic operations, signed integer representation, and program verification using the SASM debugger.
+At the current stage, I have configured the development environment and created a simple working assembly program that demonstrates basic data transfer operations.
 
 ## B. Environment and Program Structure
 
@@ -29,6 +29,8 @@ I use the following tools for this assignment:
 | Git | Version control system |
 
 The development environment is configured to use NASM and the x86-64 architecture.
+
+![Environment Setup](docs/screenshots/01-environment-setup.png)
 
 ### Program Structure
 
@@ -103,7 +105,34 @@ Negative integers are represented using two's complement. The variable `signed_n
 
 `0xFFFFFFFFFFFFFFDB`
 
-### Little-Endian Byte Ordering
+**Example from Part A:**
+
+```nasm
+qword_value dq 0x1122334455667788
+```
+
+Original hexadecimal value:
+
+`0x1122334455667788`
+
+Byte order in memory (from the lowest to the highest address):
+
+`88 77 66 55 44 33 22 11`
+
+| Memory offset | Stored byte |
+|---|---|
+| +0 | 0x88 |
+| +1 | 0x77 |
+| +2 | 0x66 |
+| +3 | 0x55 |
+| +4 | 0x44 |
+| +5 | 0x33 |
+| +6 | 0x22 |
+| +7 | 0x11 |
+
+The least significant byte (0x88) is stored at the lowest
+memory address, while the most significant byte (0x11)
+is stored at the highest memory address.### Little-Endian Byte Ordering
 
 The x86-64 architecture uses little-endian byte ordering. This means that the least significant byte is stored at the lowest memory address.
 
@@ -118,34 +147,63 @@ The expected order of its bytes in memory, from the lowest to the highest addres
 ### Data Representation Analysis
 
 #### Q1 
-Binary, decimal, and hexadecimal number systems have different bases. Binary uses base 2 and contains only two digits: 0 and 1. Decimal uses base 10 with digits from 0 to 9. Hexadecimal uses base 16 with digits from 0 to 9 and letters from A to F. All three systems can represent the same numerical value.
+    Binary, decimal, and hexadecimal number systems have different bases. Binary uses base 2 and contains only two digits: 0 and 1. Decimal uses base 10 with digits from 0 to 9. Hexadecimal uses base 16 with digits from 0 to 9 and letters from A to F. All three systems can represent the same numerical value.
 
 #### Q2 
-The decimal number 42 is represented as 00101010 in 8-bit binary and 0x2A in hexadecimal.
+    The decimal number 42 is represented as 00101010 in 8-bit binary and 0x2A in hexadecimal.
 
 #### Q3
-In x86-64 architecture, a byte contains 8 bits, a word contains 16 bits, a doubleword contains 32 bits, and a quadword contains 64 bits.
+    In x86-64 architecture, a byte contains 8 bits, a word contains 16 bits, a doubleword contains 32 bits, and a quadword contains 64 bits 
 
 #### Q4
-Unsigned integers represent zero and positive numbers, while signed integers can represent negative numbers, zero, and positive numbers. In signed integer representation using two's complement, the most significant bit indicates whether the number is negative.
+    Unsigned integers represent zero and positive numbers, while signed integers can represent negative numbers, zero, and positive numbers. In signed integer representation using two's complement, the most significant bit indicates whether the number is negative.
 
 #### Q5
- A negative integer is represented using two's complement. To obtain the negative representation of a positive number, all bits are inverted and then 1 is added to the result. This method allows the processor to use the same addition instruction for signed and unsigned integers.
+    A negative integer is represented using two's complement. To obtain the negative representation of a positive number, all bits are inverted and then 1 is added to the result. This method allows the processor to use the same addition instruction for signed and unsigned integers.
 
 #### Q6
-The x86-64 architecture uses little-endian byte ordering because it follows the design of earlier x86 processors and maintains backward compatibility. In little-endian representation, the least significant byte is stored at the lowest memory address. This also allows the lower bytes of a larger integer to be accessed from its starting address.
+    The x86-64 architecture uses little-endian byte ordering because it follows the design of earlier x86 processors and maintains backward compatibility. In little-endian representation, the least significant byte is stored at the lowest memory address. This also allows the lower bytes of a larger integer to be accessed from its starting address.
+
+**Example from Part A:**
+
+```nasm
+qword_value dq 0x1122334455667788
+```
+
+Original hexadecimal value:
+
+`0x1122334455667788`
+
+Byte order in memory (from the lowest to the highest address):
+
+`88 77 66 55 44 33 22 11`
+
+| Memory offset | Stored byte |
+|---|---|
+| +0 | 0x88 |
+| +1 | 0x77 |
+| +2 | 0x66 |
+| +3 | 0x55 |
+| +4 | 0x44 |
+| +5 | 0x33 |
+| +6 | 0x22 |
+| +7 | 0x11 |
+
+The least significant byte (0x88) is stored at the lowest
+memory address, while the most significant byte (0x11)
+is stored at the highest memory address.
 
 #### Q7
- A CPU register is a small and fast storage location inside the processor. Registers are used to hold data, addresses, and intermediate results during instruction execution. A memory location is an addressable storage area in memory where program data can be stored. Registers are generally faster than memory, but their number and capacity are limited.
+    A CPU register is a small and fast storage location inside the processor. Registers are used to hold data, addresses, and intermediate results during instruction execution. A memory location is an addressable storage area in memory where program data can be stored. Registers are generally faster than memory, but their number and capacity are limited.
 
 #### Q8
- When MOVZX loads a smaller value into a 64-bit register, it copies the original bits into the lower part of the register and fills the remaining upper bits with zeros. This process is called zero extension. The original unsigned numerical value is preserved.
+    When MOVZX loads a smaller value into a 64-bit register, it copies the original bits into the lower part of the register and fills the remaining upper bits with zeros. This process is called zero extension. The original unsigned numerical value is preserved.
 
 #### Q9
- MOV copies data from a source operand to a destination operand. MOVZX copies a smaller value into a larger register and fills the remaining upper bits with zeros. MOV generally uses operands of matching sizes, while MOVZX is specifically designed for zero extension.
+    MOV copies data from a source operand to a destination operand. MOVZX copies a smaller value into a larger register and fills the remaining upper bits with zeros. MOV generally uses operands of matching sizes, while MOVZX is specifically designed for zero extension.
 
 #### Q10
- The instruction pointer, called RIP in x86-64, tracks the address of the next instruction to be executed. It is updated as the processor executes instructions. General-purpose registers store data, memory addresses, operands, and intermediate results. They are used by the processor to perform arithmetic, logical, and data transfer operations.
+    The instruction pointer, called RIP in x86-64, tracks the address of the next instruction to be executed. It is updated as the processor executes instructions. General-purpose registers store data, memory addresses, operands, and intermediate results. They are used by the processor to perform arithmetic, logical, and data transfer operations.
 
 ## D. Implementation and Results
 
@@ -180,12 +238,16 @@ The SASM debugger is used to inspect the registers and verify the values stored 
 
 **Register loading:**
 
-![Register Loading](docs/screenshots/03-register-loading.png)
+![Register-loading](docs/screenshots/03-register-loading.png)
 
 
 **Memory storage:**
 
-![Memory Storage](docs/screenshots/04-memory-storage.png)
+![Memory-storage](docs/screenshots/04-memory-storage.png)
+
+The first MOV instruction loads the value of `first_number` into the RAX register.
+
+The second MOV instruction copies the value from RAX into `stored_number`.
 
 The XOR instruction sets the return value to zero, and RET returns control to the calling function.
 
@@ -203,8 +265,6 @@ The program also performs signed addition using the negative value stored in `si
 
 ### Arithmetic Results
 
-![Arithmetic Results](docs/screenshots/05-arithmetic-results.png)
-
 | Operation          | Calculation | Expected result | Actual result |
 | ------------------ | ----------- | --------------: | ------------- |
 | Addition           | 125 + 8     |             133 |   133         |
@@ -215,6 +275,8 @@ The program also performs signed addition using the negative value stored in `si
 | Signed addition    | -37 + 8     |             -29 |   -29         |
 
 All arithmetic results are stored in separate memory locations declared in the `.bss` section.
+
+![Arithmetic-results](docs/screenshots/05-arithmetic-results.png)
 
 ### Program Verification
 
@@ -248,33 +310,11 @@ The following GDB commands were used during verification:
 
 ![Signed number verification](docs/screenshots/07-signed-number-verification.png)
 
-## E. Instructions to Assemble and Run
-
-### Required Environment
-
-- Ubuntu (WSL2)
-- SASM IDE
-- NASM assembler
-- x86-64 architecture
-- GCC
-- GDB
-
-### Running the Program
-
-1. Open SASM.
-2. Go to Settings → Build.
-3. Select NASM as the assembler.
-4. Select x64 as the execution mode.
-5. Open the source file `src/numeric_inspector.asm`.
-6. Press F9 to build and run the program.
-7. Press F5 to start debugging.
-8. Use Step Into or breakpoints to inspect register values and program execution.
-9. Use GDB commands to verify the values stored in memory.
-
-The program does not require keyboard input or console output. All results can be inspected using the debugger.
 
 ## F. Reflection
 
-During this assignment, I learned how data is represented in memory and how assembly instructions transfer and process values using CPU registers. I also learned about different data sizes, zero extension, little-endian byte ordering, two's complement, and basic arithmetic operations.
+During the initial stage of this assignment, I learned how to configure an assembly programming environment and understand the basic structure of a NASM program.
 
-One of the main challenges was understanding register behavior during program execution, especially when working with unsigned division and memory inspection. Using the SASM debugger helped me understand how individual instructions affect registers and memory. Unlike high-level languages such as C++ and Java, assembly requires more attention to operand sizes, register usage, and memory management.
+Unlike high-level languages such as C++ and Java, assembly requires more direct interaction with CPU registers and memory. I also learned how to use the SASM debugger and inspect the execution of individual instructions.
+
+The remaining parts of the assignment will help me develop a better understanding of data representation and arithmetic operations at the processor level.
